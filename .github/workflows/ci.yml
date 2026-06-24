@@ -9,5 +9,10 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pytest
+      # ядро: stdlib, без CV-зависимостей (CV-тесты скипаются)
       - run: pytest -q
       - run: python bench/run_eval.py
+      # CPU CV-бэкенд: реальный ORB+RANSAC на изображениях (без GPU)
+      - run: pip install -e ".[backends]"
+      - run: pytest -q
+      - run: python bench/run_eval_images.py

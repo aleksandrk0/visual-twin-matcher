@@ -10,7 +10,10 @@ requires-python = ">=3.10"
 dependencies = []                       # ядро — stdlib; CV-бэкенды опциональны
 
 [project.optional-dependencies]
-backends = ["numpy>=1.24", "opencv-python>=4.8", "torch>=2.1", "faiss-cpu>=1.7"]
+# CPU CV-бэкенд (реальный ORB+RANSAC на изображениях) — runnable в CI без GPU
+backends = ["numpy>=1.24", "opencv-python>=4.8", "Pillow>=10.0"]
+# прод-бэкенды (GPU): DINOv2/3-эмбеддинги, LightGlue/RoMa-геометрия, ANN
+gpu = ["torch>=2.1", "faiss-cpu>=1.7"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
