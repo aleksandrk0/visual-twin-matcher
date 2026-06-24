@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visual-twin-matcher"
+version = "0.1.0"
+description = "Калиброванный мультисигнальный матчинг near-duplicate: геометрия-решающая, VLM-вето, робастная агрегация"
+requires-python = ">=3.10"
+dependencies = []                       # ядро — stdlib; CV-бэкенды опциональны
+
+[project.optional-dependencies]
+backends = ["numpy>=1.24", "opencv-python>=4.8", "torch>=2.1", "faiss-cpu>=1.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
